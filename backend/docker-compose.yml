@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: postgres
+      MYSQL_DATABASE: hrms_db
+      MYSQL_USER: postgres
+      MYSQL_PASSWORD: postgres
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_HOST=db
+      - DB_USER=postgres
+      - DB_PASS=postgres
+      - DB_NAME=hrms_db
+      - JWT_SECRET=supersecret_jwt_key
+    depends_on:
+      - db
+volumes:
+  db-data:
